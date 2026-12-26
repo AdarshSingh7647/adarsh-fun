@@ -55,74 +55,74 @@
   details { margin-top:20px; }
   summary { cursor:pointer; color:var(--ink2); font-size:14px; padding:8px 0; }
   pre { background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:12px; overflow-x:auto; margin-top:10px; color:var(--ink2); }
-  .lang-toggle { position:absolute; top:18px; right:18px; }
-  .ok-note { color:var(--ok); font-weight:600; display:none; margin-top:10px; text-align:center; }
+    .ok-note { color:var(--ok); font-weight:600; display:none; margin-top:10px; text-align:center; }
 </style>
 </head>
 <body>
-<button class="copy-sm lang-toggle" id="langBtn" onclick="toggleLang()">हिन्दी</button>
 <div class="wrap">
   <div class="logo">
     <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#141418"/><g fill="#f2f2f3"><rect x="166" y="128" width="48" height="256" rx="10"/><rect x="166" y="128" width="180" height="48" rx="10"/><rect x="166" y="236" width="140" height="48" rx="10"/></g><circle cx="346" cy="358" r="26" fill="#4c8dff"/></svg>
     <div>
       <h1>Farhand</h1>
-      <p class="sub" data-en="A small helper program" data-hi="एक छोटा सहायक प्रोग्राम">A small helper program</p>
+      <p class="sub">A small helper program</p>
     </div>
   </div>
 
   <div id="hasCode" style="display:none">
     <div class="card">
-      <p data-en="Someone you trust asked you to install this on your computer. It takes about two minutes."
-         data-hi="आपके किसी अपने ने यह प्रोग्राम आपके कंप्यूटर पर लगाने को कहा है। इसमें लगभग दो मिनट लगते हैं।">
+      <p>
          Someone you trust asked you to install this on your computer. It takes about two minutes.</p>
       <button class="big-btn" id="dlBtn" onclick="copyAndDownload()">
-        <span data-en="Copy invite code and download" data-hi="कोड कॉपी करें और डाउनलोड करें">Copy invite code and download</span>
+        <span>Copy invite code and download</span>
       </button>
-      <p class="ok-note" id="copied" data-en="Code copied ✓ — download started" data-hi="कोड कॉपी हो गया ✓ — डाउनलोड शुरू">Code copied ✓ — download started</p>
+      <p class="ok-note" id="copied">Code copied ✓ — download started</p>
       <div class="code-box">
         <code id="codeText"></code>
-        <button class="copy-sm" onclick="copyCode(this)" data-en="Copy" data-hi="कॉपी">Copy</button>
+        <button class="copy-sm" onclick="copyCode(this)">Copy</button>
       </div>
     </div>
 
     <div class="card">
       <ol>
         <li><div>
-          <span data-en="Open the downloaded file." data-hi="डाउनलोड हुई फ़ाइल खोलें।">Open the downloaded file.</span>
-          <div class="pic" data-en-html='Look in your <b>Downloads</b> folder for <b>farhand-setup.exe</b>' data-hi-html='अपने <b>Downloads</b> फ़ोल्डर में <b>farhand-setup.exe</b> खोजें'>Look in your <b>Downloads</b> folder for <b>farhand-setup.exe</b></div>
+          <span>Open the downloaded file.</span>
+          <div class="pic">Look in your <b>Downloads</b> folder for <b>farhand-setup.exe</b></div>
         </div></li>
         <li><div>
-          <span data-en='If Windows says "Windows protected your PC":' data-hi='अगर Windows कहे "Windows protected your PC":'>If Windows says "Windows protected your PC":</span>
-          <div class="pic" data-en-html='Click <b>More info</b>, then <b>Run anyway</b>. The program is safe; it is just not signed.' data-hi-html='<b>More info</b> दबाएँ, फिर <b>Run anyway</b>। प्रोग्राम सुरक्षित है; बस उस पर डिजिटल हस्ताक्षर नहीं है।'>Click <b>More info</b>, then <b>Run anyway</b>. The program is safe; it is just not signed.</div>
+          <span>If Windows says "Windows protected your PC":</span>
+          <div class="pic">Click <b>More info</b>, then <b>Run anyway</b>. The program is safe; it is just not signed.</div>
         </div></li>
-        <li><div><span data-en='Press "Yes" to the administrator question.' data-hi='Administrator वाले सवाल पर "Yes" दबाएँ।'>Press <b>Yes</b> to the administrator question.</span></div></li>
+        <li><div><span>Press <b>Yes</b> to the administrator question.</span></div></li>
         <li><div>
-          <span data-en="If it asks for a code, paste it (Ctrl+V) and press Enter." data-hi="अगर वह कोड माँगे, तो पेस्ट करें (Ctrl+V) और Enter दबाएँ।">If it asks for a code, paste it (Ctrl+V) and press Enter.</span>
-          <div class="pic warn" data-en-html='<b>Do not press Enter on an empty line.</b>' data-hi-html='<b>खाली लाइन पर Enter न दबाएँ।</b>'><b>Do not press Enter on an empty line.</b></div>
+          <span>If it asks for a code, paste it (Ctrl+V) and press Enter.</span>
+          <div class="pic warn"><b>Do not press Enter on an empty line.</b></div>
         </div></li>
-        <li><div><span data-en='Wait for "All done", then close the window.' data-hi='"All done" आने तक रुकें, फिर विंडो बंद कर दें।'>Wait for <b>"All done"</b>, then close the window.</span></div></li>
+        <li><div><span>Wait for <b>"All done"</b>, then close the window.</span></div></li>
       </ol>
     </div>
 
     <details>
-      <summary data-en="Using Ubuntu or another Linux?" data-hi="Ubuntu या कोई और Linux?">Using Ubuntu or another Linux?</summary>
+      <summary>Using Ubuntu or another Linux?</summary>
       <div class="card" style="margin-top:10px">
-        <p style="font-size:14px" data-en="Ubuntu desktop: download the set-up folder, extract it, double-click Set-up-Farhand and paste the code when asked." data-hi="Ubuntu desktop: सेट-अप फ़ोल्डर डाउनलोड करें, extract करें, Set-up-Farhand पर डबल-क्लिक करें और पूछे जाने पर कोड पेस्ट करें।">Ubuntu desktop: download the set-up folder, extract it, double-click <b>Set-up-Farhand</b> and paste the code when asked.</p>
-        <button class="big-btn" style="font-size:15px;padding:12px" onclick="downloadLinux()" data-en="Download for Ubuntu" data-hi="Ubuntu के लिए डाउनलोड">Download for Ubuntu</button>
-        <p class="muted" data-en="Command line:" data-hi="कमांड लाइन:">Command line:</p>
+        <p style="font-size:14px">Ubuntu desktop: download the set-up folder, extract it, double-click <b>Set-up-Farhand</b> and paste the code when asked.</p>
+        <button class="big-btn" style="font-size:15px;padding:12px" onclick="downloadLinux()">Download for Ubuntu</button>
+        <p class="muted">Command line:</p>
         <pre id="linuxCmd">chmod +x farhand-linux-amd64 && sudo ./farhand-linux-amd64 install --invite CODE</pre>
       </div>
     </details>
 
-    <p class="muted" data-en="This code works once and expires after a few days. This page sends nothing anywhere; the code stays on your computer."
-       data-hi="यह कोड एक बार चलता है और कुछ दिनों में समाप्त हो जाता है। यह पेज कुछ भी कहीं नहीं भेजता; कोड आपके कंप्यूटर पर ही रहता है।">
+    <p class="muted">
        This code works once and expires after a few days. This page sends nothing anywhere; the code stays on your computer.</p>
   </div>
 
-  <div id="noCode" class="nocodes" style="display:none">
+  <div id="noCode" style="display:none">
     <div class="card">
-      <h2 data-en="This link is incomplete" data-hi="यह लिंक अधूरा है">This link is incomplete</h2>
-      <p class="sub" data-en="Ask for a new link and open it exactly as it was sent to you." data-hi="नया लिंक माँगें और उसे वैसे ही खोलें जैसा भेजा गया था।">Ask for a new link and open it exactly as it was sent to you.</p>
+      <p>Farhand lets someone you trust look after this computer from their phone: start programs, check on it, and fix things when you are away from it.</p>
+      <p class="muted">To set it up you need the <b>invite link</b> they sent you. Open that link and everything happens with one button. If you only have this page, ask them to send the link again.</p>
+    </div>
+    <div class="card">
+      <p style="font-size:14px;color:var(--ink2)">Already have the setup file and a code? Download again here, then paste the code when the installer asks.</p>
+      <button class="big-btn" style="font-size:15px;padding:12px" onclick="location.href=RELEASE+'farhand-setup.exe'">Download for Windows</button>
     </div>
   </div>
 </div>
@@ -154,22 +154,13 @@ function copyAndDownload() {
     a.click();
   });
 }
-function copyCode(btn) { copy(code).then(function () { btn.textContent = '✓'; setTimeout(function(){ btn.textContent = lang==='hi'?'कॉपी':'Copy'; }, 1500); }); }
+function copyCode(btn) { copy(code).then(function () { btn.textContent = '✓'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500); }); }
 function downloadLinux() {
   copy(code).then(function () {
     var a = document.createElement('a');
     a.href = RELEASE + 'farhand-linux-amd64-setup.tar.gz';
     a.click();
   });
-}
-// Simple two-language toggle
-var lang = 'en';
-function toggleLang() {
-  lang = lang === 'en' ? 'hi' : 'en';
-  document.getElementById('langBtn').textContent = lang === 'en' ? 'हिन्दी' : 'English';
-  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
-  document.querySelectorAll('[data-en-html]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang + '-html'); });
-  document.documentElement.lang = lang;
 }
 </script>
 </body>
