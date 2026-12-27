@@ -95,10 +95,9 @@
         </div></li>
         <li><div><span>Press <b>Yes</b> to the administrator question.</span></div></li>
         <li><div>
-          <span>If it asks for a code, paste it (Ctrl+V) and press Enter.</span>
-          <div class="pic warn"><b>Do not press Enter on an empty line.</b></div>
+          <span>A page opens. Click <b>I was sent an invite code</b> and paste it (Ctrl+V).</span>
         </div></li>
-        <li><div><span>Wait for <b>"All done"</b>, then close the window.</span></div></li>
+        <li><div><span>Wait for <b>"All set"</b>, then close the page.</span></div></li>
       </ol>
     </div>
 
@@ -118,13 +117,22 @@
 
   <div id="noCode" style="display:none">
     <div class="card">
-      <p>Farhand lets someone you trust look after this computer from their phone: start programs, check on it, and fix things when you are away from it.</p>
-      <p class="muted">To set it up you need the <b>invite link</b> they sent you. Open that link and everything happens with one button. If you only have this page, ask them to send the link again.</p>
+      <p style="font-size:17px;font-weight:600">Set up this computer</p>
+      <button class="big-btn" id="own" onclick="location.href=RELEASE+(LINUX?'farhand-linux-amd64-setup.tar.gz':'farhand-setup.exe')">Download for Windows</button>
+      <ol>
+        <li><div><span>Open the downloaded file.</span>
+          <div class="pic" id="ownWin">If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</div>
+          <div class="pic" id="ownLinux" style="display:none">Extract it, then double-click <b>Set-up-Farhand</b>.</div>
+        </div></li>
+        <li><div><span>Tap <b>Continue with Google</b>. Use the same account as on your phone.</span></div></li>
+        <li><div><span>That is all. It shows up in Farhand on your phone.</span></div></li>
+      </ol>
     </div>
-    <div class="card">
-      <p style="font-size:14px;color:var(--ink2)">Already have the setup file and a code? Download again here, then paste the code when the installer asks.</p>
-      <button class="big-btn" style="font-size:15px;padding:12px" onclick="location.href=RELEASE+'farhand-setup.exe'">Download for Windows</button>
-    </div>
+    <p class="muted" style="text-align:center">
+      <a style="color:var(--ink2)" id="otherOs" href="#">Get it for Linux</a> &nbsp;·&nbsp;
+      <a style="color:var(--ink2)" href="https://github.com/AdarshSingh7647/farhand-releases/releases/latest/download/farhand.apk">Get it for Android</a>
+    </p>
+    <p class="muted" style="text-align:center">Were you sent an invite? Open that link again, with the code in it.</p>
   </div>
 </div>
 
@@ -134,6 +142,15 @@
 var RELEASE = 'https://github.com/AdarshSingh7647/farhand-releases/releases/latest/download/';
 var code = (location.hash || '').slice(1);
 var valid = code.indexOf('fh1.') === 0;
+var LINUX = /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+function os() {
+  document.getElementById('own').textContent = LINUX ? 'Download for Linux' : 'Download for Windows';
+  document.getElementById('ownWin').style.display = LINUX ? 'none' : 'block';
+  document.getElementById('ownLinux').style.display = LINUX ? 'block' : 'none';
+  document.getElementById('otherOs').textContent = LINUX ? 'Get it for Windows' : 'Get it for Linux';
+}
+document.getElementById('otherOs').onclick = function (e) { e.preventDefault(); LINUX = !LINUX; os(); };
+os();
 document.getElementById(valid ? 'hasCode' : 'noCode').style.display = 'block';
 if (valid) {
   var shown = code.length > 24 ? code.slice(0, 12) + '…' + code.slice(-8) : code;
